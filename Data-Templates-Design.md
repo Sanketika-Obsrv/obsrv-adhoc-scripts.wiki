@@ -49,10 +49,26 @@ It contains following sections in it
   - Conditions (optional)
   - Denorm config (optional)
 
-|                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| { "id" : \<uuid>, "name":  \<string>,"version": \<string>, "template": {       "schema": {        }, // JSON schema opf draft-4 version       "conditions": {         \<path of the field> : {} // conditions       }, // List of objects having conditions to apply for each field       "denormConfig": \[{              "path": \<string>, // path to resolve              "values": \[{}] //  list of values to resolve       }]  } } |
-|                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+
+```javascript
+{
+"id" : uuid,
+"name":  string,
+"version": string,
+"template": {
+      "schema": {
+
+       }, // JSON schema opf draft-4 version
+      "conditions": {
+         <path of the field> : {} // conditions
+       }, // List of objects having conditions to apply for each field
+      "denormConfig": [{
+             "path": <string>, // path to resolve 
+             "values": [{}] //  list of values to resolve 
+      }] 
+ }
+}
+```
 
 
 ##### Id: 
@@ -91,9 +107,74 @@ values field can be enhanced to path to read the master data json from local fil
 
 #### Sample Template
 
-|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| {   "id": "651d5350cb0cfb622d7ce9d6",   "name": "vsk-students",   "version": "1.0.0",   "template": {     "schema": {       "$schema": "http\://json-schema.org/draft-04/schema#",       "type": "object",       "properties": {         "student\_id": {           "type": "string"         },         "name": {           "type": "string"         },         "grade": {           "type": "string",           "enum": \[             "1",             "2",             "3",             "4",             "5"           ]         },         "medium": {           "type": "string",           "enum": \[             "english",             "kannada"           ]         },         "joinedOn": {           "type": "string",           "format": "date"         }       },       "required": \[         "student\_id",         "name",         "grade",         "medium",         "joinedOn"       ]     },     "condition": {       "joinedOn": {         "range": {           "min": "2023-09-01T00:00:00.000Z",           "max": "2023-10-01T00:00:00.000Z"         }       }     },     "denormConfig": \[       {         "path": "grade",         "values": \[           "Class 1",           "Class 2",           "Class 3",           "Class 4"         ]       }     ]   } } |
+```javascript
+{
+  "id": "651d5350cb0cfb622d7ce9d6",
+  "name": "vsk-students",
+  "version": "1.0.0",
+  "template": {
+    "schema": {
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "type": "object",
+      "properties": {
+        "student_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        "medium": {
+          "type": "string",
+          "enum": [
+            "english",
+            "kannada"
+          ]
+        },
+        "joinedOn": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "student_id",
+        "name",
+        "grade",
+        "medium",
+        "joinedOn"
+      ]
+    },
+    "condition": {
+      "joinedOn": {
+        "range": {
+          "min": "2023-09-01T00:00:00.000Z",
+          "max": "2023-10-01T00:00:00.000Z"
+        }
+      }
+    },
+    "denormConfig": [
+      {
+        "path": "grade",
+        "values": [
+          "Class 1",
+          "Class 2",
+          "Class 3",
+          "Class 4"
+        ]
+      }
+    ]
+  }
+}
+```
 
 
 ### Conclusion
